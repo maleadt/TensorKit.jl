@@ -7,12 +7,12 @@ Tensor{eltype::Type{&lt;:Number}}(undef, codomain)</code></pre><p>Here, <code>f<
  domain: ⊗(ℂ^2)
  blocks:
  * Trivial() =&gt; 6×2 reshape(view(::Vector{Float64}, 1:12), 6, 2) with eltype Float64:
-  0.419926   1.30111
- -1.08931   -1.03357
-  1.22031   -1.47989
- -0.374496   0.221631
- -0.739195  -1.26644
-  1.38365    0.210768</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; t2 = zeros(Float32, ℂ^2 ⊗ ℂ^3 ← ℂ^2)</code><code class="nohighlight hljs ansi" style="display:block;">2×3←2 TensorMap{Float32, ComplexSpace, 2, 1, Vector{Float32}}:
+  0.937423    0.743929
+ -0.0965507  -1.17592
+ -0.630724    0.12491
+ -2.21634     0.204075
+  0.18047    -1.25566
+  0.37934    -0.438207</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; t2 = zeros(Float32, ℂ^2 ⊗ ℂ^3 ← ℂ^2)</code><code class="nohighlight hljs ansi" style="display:block;">2×3←2 TensorMap{Float32, ComplexSpace, 2, 1, Vector{Float32}}:
  codomain: (ℂ^2 ⊗ ℂ^3)
  domain: ⊗(ℂ^2)
  blocks:
@@ -27,31 +27,31 @@ Tensor{eltype::Type{&lt;:Number}}(undef, codomain)</code></pre><p>Here, <code>f<
  domain: ⊗(ℂ^2)
  blocks:
  * Trivial() =&gt; 6×2 reshape(view(::Vector{Float64}, 1:12), 6, 2) with eltype Float64:
- 8.65e-322  9.73e-322
- 8.8e-322   9.9e-322
- 9.14e-322  1.003e-321
- 9.3e-322   1.02e-321
- 9.44e-322  1.033e-321
- 9.6e-322   1.047e-321</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; domain(t1) == domain(t2) == domain(t3)</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; codomain(t1) == codomain(t2) == codomain(t3)</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; disp(x) = show(IOContext(Core.stdout, :compact=&gt;false), &quot;text/plain&quot;, trunc.(x; digits = 3));</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; t1[] |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">2×3×2 StridedViews.StridedView{Float64, 3, GenericMemory{:not_atomic, Float64, Core.AddrSpace{Core}(0x00)}, typeof(identity)}:
+ 5.0e-324     1.0e-323
+ 6.9057e-310  6.9057e-310
+ 1.0e-323     1.5e-323
+ 6.9057e-310  6.9057e-310
+ 1.0e-323     1.5e-323
+ 6.9057e-310  6.9057e-310</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; domain(t1) == domain(t2) == domain(t3)</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; codomain(t1) == codomain(t2) == codomain(t3)</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; disp(x) = show(IOContext(Core.stdout, :compact=&gt;false), &quot;text/plain&quot;, trunc.(x; digits = 3));</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; t1[] |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">2×3×2 StridedViews.StridedView{Float64, 3, GenericMemory{:not_atomic, Float64, Core.AddrSpace{Core}(0x00)}, typeof(identity)}:
 [:, :, 1] =
-  0.419   1.22   -0.739
- -1.089  -0.374   1.383
+  0.937  -0.63   0.18
+ -0.096  -2.216  0.379
 
 [:, :, 2] =
-  1.301  -1.479  -1.266
- -1.033   0.221   0.21</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t1, Trivial()) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">6×2 Array{Float64, 2}:
-  0.419   1.301
- -1.089  -1.033
-  1.22   -1.479
- -0.374   0.221
- -0.739  -1.266
-  1.383   0.21</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; reshape(t1[], dim(codomain(t1)), dim(domain(t1))) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">6×2 Array{Float64, 2}:
-  0.419   1.301
- -1.089  -1.033
-  1.22   -1.479
- -0.374   0.221
- -0.739  -1.266
-  1.383   0.21</code></pre><p>Finally, all constructors can also be replaced by <code>Tensor(..., codomain)</code>, in which case the domain is assumed to be the empty <code>ProductSpace{S, 0}()</code>, which can easily be obtained as <code>one(codomain)</code>. Indeed, the empty product space is the unit object of the monoidal category, equivalent to the field of scalars <code>𝕜</code>, and thus the multiplicative identity (especially since <code>*</code> also acts as tensor product on vector spaces).</p><p>The matrices created by <code>f</code> are the matrices <span>$B_c$</span> discussed above, i.e. those returned by <code>block(t, c)</code>. Only numerical matrices of type <code>DenseMatrix</code> are accepted, which in practice just means Julia&#39;s intrinsic <code>Matrix{T}</code> for some <code>T &lt;: Number</code>. Ongoing work extends this to support for <code>CuMatrix</code> from <a href="https://github.com/JuliaGPU/CuArrays.jl">CuArrays.jl</a> to harness GPU computing power, and future work might include distributed arrays.</p><p>Support for static or sparse data is currently unavailable, and if it would be implemented, it would likely lead to new subtypes of <code>AbstractTensorMap</code> which are distinct from <code>TensorMap</code>. Future implementations of e.g. <code>SparseTensorMap</code> or <code>StaticTensorMap</code> could be useful.</p><h3 id="Tensor-maps-from-existing-data"><a class="docs-heading-anchor" href="#Tensor-maps-from-existing-data">Tensor maps from existing data</a><a id="Tensor-maps-from-existing-data-1"></a><a class="docs-heading-anchor-permalink" href="#Tensor-maps-from-existing-data" title="Permalink"></a></h3><p>To create a <code>TensorMap</code> with existing data, one can use the aforementioned form but with the function <code>f</code> replaced with the actual data, i.e. <code>TensorMap(data, codomain, domain)</code> or any of its equivalents.</p><p>Here, <code>data</code> can be of two types. It can be a dictionary (any <code>AbstractDict</code> subtype) which has blocksectors <code>c</code> of type <code>sectortype(codomain)</code> as keys, and the corresponding matrix blocks as value, i.e. <code>data[c]</code> is some <code>DenseMatrix</code> of size <code>(blockdim(codomain, c), blockdim(domain, c))</code>.</p><p>For those space types for which a <code>TensorMap</code> can be converted to a plain multidimensional array, the <code>data</code> can also be a general <code>DenseArray</code>, either of rank <code>N₁ + N₂</code> and with matching size <code>(dims(codomain)..., dims(domain)...)</code>, or just as a <code>DenseMatrix</code> with size <code>(dim(codomain), dim(domain))</code>. This is true in particular if the sector type is <code>Trivial</code>, e.g. for <code>CartesianSpace</code> or <code>ComplexSpace</code>. Then the <code>data</code> array is just reshaped into matrix form and referred to as such in the resulting <code>TensorMap</code> instance. When <code>spacetype</code> is <code>GradedSpace</code>, the <code>TensorMap</code> constructor will try to reconstruct the tensor data such that the resulting tensor <code>t</code> satisfies <code>data == convert(Array, t)</code>. This might not be possible, if the data does not respect the symmetry structure. This procedure can be sketched using a simple physical example, namely the SWAP gate on two qubits,</p><p class="math-container">\[\begin{align*}
+  0.743  0.124  -1.255
+ -1.175  0.204  -0.438</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t1, Trivial()) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">6×2 Array{Float64, 2}:
+  0.937   0.743
+ -0.096  -1.175
+ -0.63    0.124
+ -2.216   0.204
+  0.18   -1.255
+  0.379  -0.438</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; reshape(t1[], dim(codomain(t1)), dim(domain(t1))) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">6×2 Array{Float64, 2}:
+  0.937   0.743
+ -0.096  -1.175
+ -0.63    0.124
+ -2.216   0.204
+  0.18   -1.255
+  0.379  -0.438</code></pre><p>Finally, all constructors can also be replaced by <code>Tensor(..., codomain)</code>, in which case the domain is assumed to be the empty <code>ProductSpace{S, 0}()</code>, which can easily be obtained as <code>one(codomain)</code>. Indeed, the empty product space is the unit object of the monoidal category, equivalent to the field of scalars <code>𝕜</code>, and thus the multiplicative identity (especially since <code>*</code> also acts as tensor product on vector spaces).</p><p>The matrices created by <code>f</code> are the matrices <span>$B_c$</span> discussed above, i.e. those returned by <code>block(t, c)</code>. Only numerical matrices of type <code>DenseMatrix</code> are accepted, which in practice just means Julia&#39;s intrinsic <code>Matrix{T}</code> for some <code>T &lt;: Number</code>. Ongoing work extends this to support for <code>CuMatrix</code> from <a href="https://github.com/JuliaGPU/CuArrays.jl">CuArrays.jl</a> to harness GPU computing power, and future work might include distributed arrays.</p><p>Support for static or sparse data is currently unavailable, and if it would be implemented, it would likely lead to new subtypes of <code>AbstractTensorMap</code> which are distinct from <code>TensorMap</code>. Future implementations of e.g. <code>SparseTensorMap</code> or <code>StaticTensorMap</code> could be useful.</p><h3 id="Tensor-maps-from-existing-data"><a class="docs-heading-anchor" href="#Tensor-maps-from-existing-data">Tensor maps from existing data</a><a id="Tensor-maps-from-existing-data-1"></a><a class="docs-heading-anchor-permalink" href="#Tensor-maps-from-existing-data" title="Permalink"></a></h3><p>To create a <code>TensorMap</code> with existing data, one can use the aforementioned form but with the function <code>f</code> replaced with the actual data, i.e. <code>TensorMap(data, codomain, domain)</code> or any of its equivalents.</p><p>Here, <code>data</code> can be of two types. It can be a dictionary (any <code>AbstractDict</code> subtype) which has blocksectors <code>c</code> of type <code>sectortype(codomain)</code> as keys, and the corresponding matrix blocks as value, i.e. <code>data[c]</code> is some <code>DenseMatrix</code> of size <code>(blockdim(codomain, c), blockdim(domain, c))</code>.</p><p>For those space types for which a <code>TensorMap</code> can be converted to a plain multidimensional array, the <code>data</code> can also be a general <code>DenseArray</code>, either of rank <code>N₁ + N₂</code> and with matching size <code>(dims(codomain)..., dims(domain)...)</code>, or just as a <code>DenseMatrix</code> with size <code>(dim(codomain), dim(domain))</code>. This is true in particular if the sector type is <code>Trivial</code>, e.g. for <code>CartesianSpace</code> or <code>ComplexSpace</code>. Then the <code>data</code> array is just reshaped into matrix form and referred to as such in the resulting <code>TensorMap</code> instance. When <code>spacetype</code> is <code>GradedSpace</code>, the <code>TensorMap</code> constructor will try to reconstruct the tensor data such that the resulting tensor <code>t</code> satisfies <code>data == convert(Array, t)</code>. This might not be possible, if the data does not respect the symmetry structure. This procedure can be sketched using a simple physical example, namely the SWAP gate on two qubits,</p><p class="math-container">\[\begin{align*}
 \mathrm{SWAP}: \mathbb{C}^2 \otimes \mathbb{C}^2 &amp; \to \mathbb{C}^2 \otimes \mathbb{C}^2\\
 |i\rangle \otimes |j\rangle &amp;\mapsto |j\rangle \otimes |i\rangle.
 \end{align*}\]</p><p>This operator can be rewritten in terms of the familiar Heisenberg exchange interaction <span>$\vec{S}_i \cdot \vec{S}_j$</span> as</p><p class="math-container">\[\mathrm{SWAP} = 2 \vec{S}_i \cdot \vec{S}_j + \frac{1}{2} 𝟙,\]</p><p>where <span>$\vec{S} = (S^x, S^y, S^z)$</span> and the spin-1/2 generators of SU₂ <span>$S^k$</span> are defined defined in terms of the <span>$2 \times 2$</span> Pauli matrices <span>$\sigma^k$</span> as <span>$S^k = \frac{1}{2}\sigma^k$</span>. The SWAP gate can be realized as a rank-4 <code>TensorMap</code> in the following way:</p><pre><code class="language-julia-repl hljs" style="display:block;">julia&gt; # encode the matrix elements of the swap gate into a rank-4 array, where the first two
@@ -153,132 +153,132 @@ Data for block Irrep[SU₂](1) :
  domain: ⊗(Rep[ℤ₂](0 =&gt; 2, 1 =&gt; 1))
  blocks:
  * Irrep[ℤ₂](0) =&gt; 3×2 reshape(view(::Vector{Float64}, 1:6), 3, 2) with eltype Float64:
-  0.515278  -0.468068
- -0.612664   1.2301
-  0.327661   0.0218043
+ -0.0521843   1.36396
+ -1.99814     0.655951
+  1.07482    -0.648378
 
  * Irrep[ℤ₂](1) =&gt; 2×1 reshape(view(::Vector{Float64}, 7:8), 2, 1) with eltype Float64:
- 0.5476941295379213
- 0.8263255538954362</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; convert(Array, m) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×3 Array{Float64, 2}:
-  0.515  -0.468  0.0
- -0.612   1.23   0.0
-  0.327   0.021  0.0
-  0.0     0.0    0.547
-  0.0     0.0    0.826</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
+ 0.5622882166524401
+ 0.31206442289063197</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; convert(Array, m) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×3 Array{Float64, 2}:
+ -0.052   1.363  0.0
+ -1.998   0.655  0.0
+  1.074  -0.648  0.0
+  0.0     0.0    0.562
+  0.0     0.0    0.312</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
        block(m, Irrep[ℤ₂](0)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">3×2 Array{Float64, 2}:
-  0.515  -0.468
- -0.612   1.23
-  0.327   0.021</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(m, Irrep[ℤ₂](1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">2×1 Array{Float64, 2}:
- 0.547
- 0.826</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # Now a `TensorMap{ℤ₂Space, 2, 2}`
+ -0.052   1.363
+ -1.998   0.655
+  1.074  -0.648</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(m, Irrep[ℤ₂](1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">2×1 Array{Float64, 2}:
+ 0.562
+ 0.312</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # Now a `TensorMap{ℤ₂Space, 2, 2}`
        t = randn(V1 ⊗ V1, V2 ⊗ V2&#39;)</code><code class="nohighlight hljs ansi" style="display:block;">5×5←3×3 TensorMap{Float64, Rep[ℤ₂], 2, 2, Vector{Float64}}:
  codomain: (Rep[ℤ₂](0 =&gt; 3, 1 =&gt; 2) ⊗ Rep[ℤ₂](0 =&gt; 3, 1 =&gt; 2))
  domain: (Rep[ℤ₂](0 =&gt; 2, 1 =&gt; 1) ⊗ Rep[ℤ₂](0 =&gt; 2, 1 =&gt; 1)&#39;)
  blocks:
  * Irrep[ℤ₂](0) =&gt; 13×5 reshape(view(::Vector{Float64}, 1:65), 13, 5) with eltype Float64:
- -0.560783   0.686574  -1.98348   -1.12188    0.348124
-  0.280911   0.909263  -0.35317   -1.21689    0.745507
- -0.77392   -0.594186   0.276797  -0.154207  -0.997525
+ -0.49523   -1.09972    0.23324    -0.500393    0.581853
+  0.641269   2.14093   -1.8162      0.322419    0.292331
+  0.873758  -0.654601   0.823161   -0.866796    0.856596
   ⋮
- -1.14572   -0.708153  -1.64605    0.728869  -0.891952
-  0.546633  -1.29807   -0.020548   0.740299  -0.411987
-  1.37493   -0.443558  -0.544395   0.865634   1.48299
+ -0.33239   -0.319805   0.883875   -0.0848229   0.243058
+  3.2565    -0.27789    0.0583626  -1.27696    -1.26642
+ -1.25171    1.3451    -2.10693    -0.0401346  -1.23244
 
  * Irrep[ℤ₂](1) =&gt; 12×4 reshape(view(::Vector{Float64}, 66:113), 12, 4) with eltype Float64:
-  0.323631   0.157372   -0.658666   0.773246
- -1.29863   -0.190659   -0.71305    0.211837
- -0.297719  -0.177953   -0.830912   0.570014
+  0.150078   0.792891   0.748963   0.593025
+ -0.256231  -1.09203    0.631123   0.538224
+ -0.652784   0.194112  -0.358418  -1.04023
   ⋮
- -0.354877  -0.0621684   0.825594   0.529507
- -0.407609   0.133684   -0.715522  -1.61749
- -0.139469   1.80213    -2.52723   -1.42675</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (array = convert(Array, t)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×5×3×3 Array{Float64, 4}:
+  0.972073  -0.364223   0.154936   1.62758
+ -1.09859    2.40899    0.197951  -0.952007
+  0.117091  -1.0124    -0.214367   0.369424</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (array = convert(Array, t)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×5×3×3 Array{Float64, 4}:
 [:, :, 1, 1] =
- -0.56   -2.186   0.181   0.0    0.0
-  0.28    1.323  -0.623   0.0    0.0
- -0.773  -0.426   1.058   0.0    0.0
-  0.0     0.0     0.0     0.431  0.546
-  0.0     0.0     0.0    -1.145  1.374
+ -0.495  -0.655  -0.529   0.0     0.0
+  0.641   0.476   0.217   0.0     0.0
+  0.873   0.514  -0.184   0.0     0.0
+  0.0     0.0     0.0     0.338   3.256
+  0.0     0.0     0.0    -0.332  -1.251
 
 [:, :, 2, 1] =
-  0.686  -4.212  -0.514   0.0     0.0
-  0.909  -0.309   0.598   0.0     0.0
- -0.594   2.236  -1.347   0.0     0.0
-  0.0     0.0     0.0     1.062  -1.298
-  0.0     0.0     0.0    -0.708  -0.443
+ -1.099  -0.273  -0.728   0.0     0.0
+  2.14   -1.373  -0.844   0.0     0.0
+ -0.654   1.933   1.384   0.0     0.0
+  0.0     0.0     0.0    -0.373  -0.277
+  0.0     0.0     0.0    -0.319   1.345
 
 [:, :, 3, 1] =
-  0.0     0.0     0.0     1.625  -0.354
-  0.0     0.0     0.0     0.822  -0.407
-  0.0     0.0     0.0    -0.882  -0.139
-  0.323  -0.297  -0.267   0.0     0.0
- -1.298  -0.506   0.119   0.0     0.0
+  0.0     0.0     0.0    -0.396   0.972
+  0.0     0.0     0.0    -0.611  -1.098
+  0.0     0.0     0.0     0.192   0.117
+  0.15   -0.652   1.342   0.0     0.0
+ -0.256   1.009  -3.008   0.0     0.0
 
 [:, :, 1, 2] =
- -1.983  -0.481  -0.949   0.0     0.0
- -0.353  -1.409  -1.26    0.0     0.0
-  0.276   0.389   0.255   0.0     0.0
-  0.0     0.0     0.0     1.146  -0.02
-  0.0     0.0     0.0    -1.646  -0.544
+  0.233  -0.141  -1.338   0.0     0.0
+ -1.816   0.135  -0.273   0.0     0.0
+  0.823  -0.756  -0.854   0.0     0.0
+  0.0     0.0     0.0    -1.132   0.058
+  0.0     0.0     0.0     0.883  -2.106
 
 [:, :, 2, 2] =
- -1.121   1.459  -0.248   0.0    0.0
- -1.216  -0.748  -0.534   0.0    0.0
- -0.154  -2.037  -0.746   0.0    0.0
-  0.0     0.0     0.0    -0.052  0.74
-  0.0     0.0     0.0     0.728  0.865
+ -0.5     0.67   -0.899   0.0     0.0
+  0.322  -1.502  -0.323   0.0     0.0
+ -0.866   0.052  -0.521   0.0     0.0
+  0.0     0.0     0.0     1.59   -1.276
+  0.0     0.0     0.0    -0.084  -0.04
 
 [:, :, 3, 2] =
-  0.0     0.0     0.0     1.272  -0.062
-  0.0     0.0     0.0     0.313   0.133
-  0.0     0.0     0.0    -0.97    1.802
-  0.157  -0.177  -0.141   0.0     0.0
- -0.19   -1.838  -0.811   0.0     0.0
+  0.0     0.0     0.0     1.533  -0.364
+  0.0     0.0     0.0    -1.24    2.408
+  0.0     0.0     0.0    -0.836  -1.012
+  0.792   0.194  -1.535   0.0     0.0
+ -1.092  -1.231  -0.685   0.0     0.0
 
 [:, :, 1, 3] =
-  0.0     0.0     0.0     0.306   0.825
-  0.0     0.0     0.0    -0.598  -0.715
-  0.0     0.0     0.0     1.324  -2.527
- -0.658  -0.83   -0.43    0.0     0.0
- -0.713   1.592   1.194   0.0     0.0
+ 0.0     0.0    0.0    0.944   0.154
+ 0.0     0.0    0.0    2.302   0.197
+ 0.0     0.0    0.0    1.882  -0.214
+ 0.748  -0.358  1.543  0.0     0.0
+ 0.631  -0.599  0.262  0.0     0.0
 
 [:, :, 2, 3] =
- 0.0     0.0    0.0    -0.734   0.529
- 0.0     0.0    0.0    -0.154  -1.617
- 0.0     0.0    0.0    -0.449  -1.426
- 0.773   0.57   1.993   0.0     0.0
- 0.211  -0.53  -1.121   0.0     0.0
+ 0.0     0.0     0.0    -0.32    1.627
+ 0.0     0.0     0.0     0.856  -0.952
+ 0.0     0.0     0.0    -0.137   0.369
+ 0.593  -1.04   -1.801   0.0     0.0
+ 0.538   0.432  -1.522   0.0     0.0
 
 [:, :, 3, 3] =
-  0.348   1.076  -0.798   0.0     0.0
-  0.745   1.316   0.373   0.0     0.0
- -0.997  -0.048  -0.809   0.0     0.0
-  0.0     0.0     0.0     0.256  -0.411
-  0.0     0.0     0.0    -0.891   1.482</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d1 = dim(codomain(t))</code><code class="nohighlight hljs ansi" style="display:block;">25</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d2 = dim(domain(t))</code><code class="nohighlight hljs ansi" style="display:block;">9</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (matrix = reshape(array, d1, d2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×9 Array{Float64, 2}:
- -0.56    0.686   0.0    -1.983  -1.121   0.0     0.0     0.0     0.348
-  0.28    0.909   0.0    -0.353  -1.216   0.0     0.0     0.0     0.745
- -0.773  -0.594   0.0     0.276  -0.154   0.0     0.0     0.0    -0.997
-  0.0     0.0     0.323   0.0     0.0     0.157  -0.658   0.773   0.0
-  0.0     0.0    -1.298   0.0     0.0    -0.19   -0.713   0.211   0.0
- -2.186  -4.212   0.0    -0.481   1.459   0.0     0.0     0.0     1.076
-  1.323  -0.309   0.0    -1.409  -0.748   0.0     0.0     0.0     1.316
- -0.426   2.236   0.0     0.389  -2.037   0.0     0.0     0.0    -0.048
-  0.0     0.0    -0.297   0.0     0.0    -0.177  -0.83    0.57    0.0
-  0.0     0.0    -0.506   0.0     0.0    -1.838   1.592  -0.53    0.0
-  0.181  -0.514   0.0    -0.949  -0.248   0.0     0.0     0.0    -0.798
- -0.623   0.598   0.0    -1.26   -0.534   0.0     0.0     0.0     0.373
-  1.058  -1.347   0.0     0.255  -0.746   0.0     0.0     0.0    -0.809
-  0.0     0.0    -0.267   0.0     0.0    -0.141  -0.43    1.993   0.0
-  0.0     0.0     0.119   0.0     0.0    -0.811   1.194  -1.121   0.0
-  0.0     0.0     1.625   0.0     0.0     1.272   0.306  -0.734   0.0
-  0.0     0.0     0.822   0.0     0.0     0.313  -0.598  -0.154   0.0
-  0.0     0.0    -0.882   0.0     0.0    -0.97    1.324  -0.449   0.0
-  0.431   1.062   0.0     1.146  -0.052   0.0     0.0     0.0     0.256
- -1.145  -0.708   0.0    -1.646   0.728   0.0     0.0     0.0    -0.891
-  0.0     0.0    -0.354   0.0     0.0    -0.062   0.825   0.529   0.0
-  0.0     0.0    -0.407   0.0     0.0     0.133  -0.715  -1.617   0.0
-  0.0     0.0    -0.139   0.0     0.0     1.802  -2.527  -1.426   0.0
-  0.546  -1.298   0.0    -0.02    0.74    0.0     0.0     0.0    -0.411
-  1.374  -0.443   0.0    -0.544   0.865   0.0     0.0     0.0     1.482</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u = reshape(convert(Array, unitary(codomain(t), fuse(codomain(t)))), d1, d1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×25 Array{Float64, 2}:
+ 0.581   0.159   1.285  0.0     0.0
+ 0.292  -0.221  -0.099  0.0     0.0
+ 0.856  -0.987   2.984  0.0     0.0
+ 0.0     0.0     0.0    0.221  -1.266
+ 0.0     0.0     0.0    0.243  -1.232</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d1 = dim(codomain(t))</code><code class="nohighlight hljs ansi" style="display:block;">25</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d2 = dim(domain(t))</code><code class="nohighlight hljs ansi" style="display:block;">9</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (matrix = reshape(array, d1, d2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×9 Array{Float64, 2}:
+ -0.495  -1.099   0.0     0.233  -0.5     0.0     0.0     0.0     0.581
+  0.641   2.14    0.0    -1.816   0.322   0.0     0.0     0.0     0.292
+  0.873  -0.654   0.0     0.823  -0.866   0.0     0.0     0.0     0.856
+  0.0     0.0     0.15    0.0     0.0     0.792   0.748   0.593   0.0
+  0.0     0.0    -0.256   0.0     0.0    -1.092   0.631   0.538   0.0
+ -0.655  -0.273   0.0    -0.141   0.67    0.0     0.0     0.0     0.159
+  0.476  -1.373   0.0     0.135  -1.502   0.0     0.0     0.0    -0.221
+  0.514   1.933   0.0    -0.756   0.052   0.0     0.0     0.0    -0.987
+  0.0     0.0    -0.652   0.0     0.0     0.194  -0.358  -1.04    0.0
+  0.0     0.0     1.009   0.0     0.0    -1.231  -0.599   0.432   0.0
+ -0.529  -0.728   0.0    -1.338  -0.899   0.0     0.0     0.0     1.285
+  0.217  -0.844   0.0    -0.273  -0.323   0.0     0.0     0.0    -0.099
+ -0.184   1.384   0.0    -0.854  -0.521   0.0     0.0     0.0     2.984
+  0.0     0.0     1.342   0.0     0.0    -1.535   1.543  -1.801   0.0
+  0.0     0.0    -3.008   0.0     0.0    -0.685   0.262  -1.522   0.0
+  0.0     0.0    -0.396   0.0     0.0     1.533   0.944  -0.32    0.0
+  0.0     0.0    -0.611   0.0     0.0    -1.24    2.302   0.856   0.0
+  0.0     0.0     0.192   0.0     0.0    -0.836   1.882  -0.137   0.0
+  0.338  -0.373   0.0    -1.132   1.59    0.0     0.0     0.0     0.221
+ -0.332  -0.319   0.0     0.883  -0.084   0.0     0.0     0.0     0.243
+  0.0     0.0     0.972   0.0     0.0    -0.364   0.154   1.627   0.0
+  0.0     0.0    -1.098   0.0     0.0     2.408   0.197  -0.952   0.0
+  0.0     0.0     0.117   0.0     0.0    -1.012  -0.214   0.369   0.0
+  3.256  -0.277   0.0     0.058  -1.276   0.0     0.0     0.0    -1.266
+ -1.251   1.345   0.0    -2.106  -0.04    0.0     0.0     0.0    -1.232</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u = reshape(convert(Array, unitary(codomain(t), fuse(codomain(t)))), d1, d1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×25 Array{Float64, 2}:
  1.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
  0.0  1.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
  0.0  0.0  1.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
@@ -313,57 +313,57 @@ Data for block Irrep[SU₂](1) :
  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.0  0.0
  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.0
  0.0  0.0  0.0  0.0  1.0  0.0  0.0  0.0  0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; u&#39; * u ≈ I ≈ v&#39; * v</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u&#39; * matrix * v) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×9 Array{Float64, 2}:
- -0.56    0.686  -1.983  -1.121   0.348   0.0     0.0     0.0     0.0
-  0.28    0.909  -0.353  -1.216   0.745   0.0     0.0     0.0     0.0
- -0.773  -0.594   0.276  -0.154  -0.997   0.0     0.0     0.0     0.0
- -2.186  -4.212  -0.481   1.459   1.076   0.0     0.0     0.0     0.0
-  1.323  -0.309  -1.409  -0.748   1.316   0.0     0.0     0.0     0.0
- -0.426   2.236   0.389  -2.037  -0.048   0.0     0.0     0.0     0.0
-  0.181  -0.514  -0.949  -0.248  -0.798   0.0     0.0     0.0     0.0
- -0.623   0.598  -1.26   -0.534   0.373   0.0     0.0     0.0     0.0
-  1.058  -1.347   0.255  -0.746  -0.809   0.0     0.0     0.0     0.0
-  0.431   1.062   1.146  -0.052   0.256   0.0     0.0     0.0     0.0
- -1.145  -0.708  -1.646   0.728  -0.891   0.0     0.0     0.0     0.0
-  0.546  -1.298  -0.02    0.74   -0.411   0.0     0.0     0.0     0.0
-  1.374  -0.443  -0.544   0.865   1.482   0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.0     0.0     0.323   0.157  -0.658   0.773
-  0.0     0.0     0.0     0.0     0.0    -1.298  -0.19   -0.713   0.211
-  0.0     0.0     0.0     0.0     0.0    -0.297  -0.177  -0.83    0.57
-  0.0     0.0     0.0     0.0     0.0    -0.506  -1.838   1.592  -0.53
-  0.0     0.0     0.0     0.0     0.0    -0.267  -0.141  -0.43    1.993
-  0.0     0.0     0.0     0.0     0.0     0.119  -0.811   1.194  -1.121
-  0.0     0.0     0.0     0.0     0.0     1.625   1.272   0.306  -0.734
-  0.0     0.0     0.0     0.0     0.0     0.822   0.313  -0.598  -0.154
-  0.0     0.0     0.0     0.0     0.0    -0.882  -0.97    1.324  -0.449
-  0.0     0.0     0.0     0.0     0.0    -0.354  -0.062   0.825   0.529
-  0.0     0.0     0.0     0.0     0.0    -0.407   0.133  -0.715  -1.617
-  0.0     0.0     0.0     0.0     0.0    -0.139   1.802  -2.527  -1.426</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
+ -0.495  -1.099   0.233  -0.5     0.581   0.0     0.0     0.0     0.0
+  0.641   2.14   -1.816   0.322   0.292   0.0     0.0     0.0     0.0
+  0.873  -0.654   0.823  -0.866   0.856   0.0     0.0     0.0     0.0
+ -0.655  -0.273  -0.141   0.67    0.159   0.0     0.0     0.0     0.0
+  0.476  -1.373   0.135  -1.502  -0.221   0.0     0.0     0.0     0.0
+  0.514   1.933  -0.756   0.052  -0.987   0.0     0.0     0.0     0.0
+ -0.529  -0.728  -1.338  -0.899   1.285   0.0     0.0     0.0     0.0
+  0.217  -0.844  -0.273  -0.323  -0.099   0.0     0.0     0.0     0.0
+ -0.184   1.384  -0.854  -0.521   2.984   0.0     0.0     0.0     0.0
+  0.338  -0.373  -1.132   1.59    0.221   0.0     0.0     0.0     0.0
+ -0.332  -0.319   0.883  -0.084   0.243   0.0     0.0     0.0     0.0
+  3.256  -0.277   0.058  -1.276  -1.266   0.0     0.0     0.0     0.0
+ -1.251   1.345  -2.106  -0.04   -1.232   0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0     0.0     0.15    0.792   0.748   0.593
+  0.0     0.0     0.0     0.0     0.0    -0.256  -1.092   0.631   0.538
+  0.0     0.0     0.0     0.0     0.0    -0.652   0.194  -0.358  -1.04
+  0.0     0.0     0.0     0.0     0.0     1.009  -1.231  -0.599   0.432
+  0.0     0.0     0.0     0.0     0.0     1.342  -1.535   1.543  -1.801
+  0.0     0.0     0.0     0.0     0.0    -3.008  -0.685   0.262  -1.522
+  0.0     0.0     0.0     0.0     0.0    -0.396   1.533   0.944  -0.32
+  0.0     0.0     0.0     0.0     0.0    -0.611  -1.24    2.302   0.856
+  0.0     0.0     0.0     0.0     0.0     0.192  -0.836   1.882  -0.137
+  0.0     0.0     0.0     0.0     0.0     0.972  -0.364   0.154   1.627
+  0.0     0.0     0.0     0.0     0.0    -1.098   2.408   0.197  -0.952
+  0.0     0.0     0.0     0.0     0.0     0.117  -1.012  -0.214   0.369</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
        block(t, Z2Irrep(0)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">13×5 Array{Float64, 2}:
- -0.56    0.686  -1.983  -1.121   0.348
-  0.28    0.909  -0.353  -1.216   0.745
- -0.773  -0.594   0.276  -0.154  -0.997
- -2.186  -4.212  -0.481   1.459   1.076
-  1.323  -0.309  -1.409  -0.748   1.316
- -0.426   2.236   0.389  -2.037  -0.048
-  0.181  -0.514  -0.949  -0.248  -0.798
- -0.623   0.598  -1.26   -0.534   0.373
-  1.058  -1.347   0.255  -0.746  -0.809
-  0.431   1.062   1.146  -0.052   0.256
- -1.145  -0.708  -1.646   0.728  -0.891
-  0.546  -1.298  -0.02    0.74   -0.411
-  1.374  -0.443  -0.544   0.865   1.482</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, Z2Irrep(1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">12×4 Array{Float64, 2}:
-  0.323   0.157  -0.658   0.773
- -1.298  -0.19   -0.713   0.211
- -0.297  -0.177  -0.83    0.57
- -0.506  -1.838   1.592  -0.53
- -0.267  -0.141  -0.43    1.993
-  0.119  -0.811   1.194  -1.121
-  1.625   1.272   0.306  -0.734
-  0.822   0.313  -0.598  -0.154
- -0.882  -0.97    1.324  -0.449
- -0.354  -0.062   0.825   0.529
- -0.407   0.133  -0.715  -1.617
- -0.139   1.802  -2.527  -1.426</code></pre><p>Here, we illustrated some additional concepts. Firstly, note that we convert a <code>TensorMap</code> to an <code>Array</code>. This only works when <code>sectortype(t)</code> supports <code>fusiontensor</code>, and in particular when <code>BraidingStyle(sectortype(t)) == Bosonic()</code>, e.g. the case of trivial tensors (the category <span>$\mathbf{Vect}$</span>) and group representations (the category <span>$\mathbf{Rep}_{\mathsf{G}}$</span>, which can be interpreted as a subcategory of <span>$\mathbf{Vect}$</span>). Here, we are in this case with <span>$\mathsf{G} = ℤ₂$</span>. For a <code>TensorMap{S, 1, 1}</code>, the blocks directly correspond to the diagonal blocks in the block diagonal structure of its representation as an <code>Array</code>, there is no basis transform in between. This is no longer the case for <code>TensorMap{S, N₁, N₂}</code> with different values of <code>N₁</code> and <code>N₂</code>. Here, we use the operation <code>fuse(V)</code>, which creates an <code>ElementarySpace</code> which is isomorphic to a given space <code>V</code> (of type <code>ProductSpace</code> or <code>ElementarySpace</code>). The specific map between those two spaces constructed using the specific method <code>unitary</code> implements precisely the basis change from the product basis to the coupled basis. In this case, for a group <code>G</code> with <code>FusionStyle(Irrep[G]) isa UniqueFusion</code>, it is a permutation matrix. Specifically choosing <code>V</code> equal to the codomain and domain of <code>t</code>, we can construct the explicit basis transforms that bring <code>t</code> into block diagonal form.</p><p>Let&#39;s repeat the same exercise for <code>I = Irrep[SU₂]</code>, which has <code>FusionStyle(I) isa MultipleFusion</code>.</p><pre><code class="language-julia-repl hljs" style="display:block;">julia&gt; V1 = SU₂Space(0 =&gt; 2, 1 =&gt; 1)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 5:
+ -0.495  -1.099   0.233  -0.5     0.581
+  0.641   2.14   -1.816   0.322   0.292
+  0.873  -0.654   0.823  -0.866   0.856
+ -0.655  -0.273  -0.141   0.67    0.159
+  0.476  -1.373   0.135  -1.502  -0.221
+  0.514   1.933  -0.756   0.052  -0.987
+ -0.529  -0.728  -1.338  -0.899   1.285
+  0.217  -0.844  -0.273  -0.323  -0.099
+ -0.184   1.384  -0.854  -0.521   2.984
+  0.338  -0.373  -1.132   1.59    0.221
+ -0.332  -0.319   0.883  -0.084   0.243
+  3.256  -0.277   0.058  -1.276  -1.266
+ -1.251   1.345  -2.106  -0.04   -1.232</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, Z2Irrep(1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">12×4 Array{Float64, 2}:
+  0.15    0.792   0.748   0.593
+ -0.256  -1.092   0.631   0.538
+ -0.652   0.194  -0.358  -1.04
+  1.009  -1.231  -0.599   0.432
+  1.342  -1.535   1.543  -1.801
+ -3.008  -0.685   0.262  -1.522
+ -0.396   1.533   0.944  -0.32
+ -0.611  -1.24    2.302   0.856
+  0.192  -0.836   1.882  -0.137
+  0.972  -0.364   0.154   1.627
+ -1.098   2.408   0.197  -0.952
+  0.117  -1.012  -0.214   0.369</code></pre><p>Here, we illustrated some additional concepts. Firstly, note that we convert a <code>TensorMap</code> to an <code>Array</code>. This only works when <code>sectortype(t)</code> supports <code>fusiontensor</code>, and in particular when <code>BraidingStyle(sectortype(t)) == Bosonic()</code>, e.g. the case of trivial tensors (the category <span>$\mathbf{Vect}$</span>) and group representations (the category <span>$\mathbf{Rep}_{\mathsf{G}}$</span>, which can be interpreted as a subcategory of <span>$\mathbf{Vect}$</span>). Here, we are in this case with <span>$\mathsf{G} = ℤ₂$</span>. For a <code>TensorMap{S, 1, 1}</code>, the blocks directly correspond to the diagonal blocks in the block diagonal structure of its representation as an <code>Array</code>, there is no basis transform in between. This is no longer the case for <code>TensorMap{S, N₁, N₂}</code> with different values of <code>N₁</code> and <code>N₂</code>. Here, we use the operation <code>fuse(V)</code>, which creates an <code>ElementarySpace</code> which is isomorphic to a given space <code>V</code> (of type <code>ProductSpace</code> or <code>ElementarySpace</code>). The specific map between those two spaces constructed using the specific method <code>unitary</code> implements precisely the basis change from the product basis to the coupled basis. In this case, for a group <code>G</code> with <code>FusionStyle(Irrep[G]) isa UniqueFusion</code>, it is a permutation matrix. Specifically choosing <code>V</code> equal to the codomain and domain of <code>t</code>, we can construct the explicit basis transforms that bring <code>t</code> into block diagonal form.</p><p>Let&#39;s repeat the same exercise for <code>I = Irrep[SU₂]</code>, which has <code>FusionStyle(I) isa MultipleFusion</code>.</p><pre><code class="language-julia-repl hljs" style="display:block;">julia&gt; V1 = SU₂Space(0 =&gt; 2, 1 =&gt; 1)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 5:
  0 =&gt; 2
  1 =&gt; 1</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; V2 = SU₂Space(0 =&gt; 1, 1 =&gt; 1)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 4:
  0 =&gt; 1
@@ -373,176 +373,176 @@ Data for block Irrep[SU₂](1) :
  domain: ⊗(Rep[SU₂](0 =&gt; 1, 1 =&gt; 1))
  blocks:
  * Irrep[SU₂](0) =&gt; 2×1 reshape(view(::Vector{Float64}, 1:2), 2, 1) with eltype Float64:
- -0.03147074449755042
-  0.16461587666076435
+  0.14081167518519963
+ -1.3889528100181046
 
  * Irrep[SU₂](1) =&gt; 1×1 reshape(view(::Vector{Float64}, 3:3), 1, 1) with eltype Float64:
- 0.6053615102426115</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; convert(Array, m) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×4 Array{Float64, 2}:
- -0.031  0.0    0.0    0.0
-  0.164  0.0    0.0    0.0
-  0.0    0.605  0.0    0.0
-  0.0    0.0    0.605  0.0
-  0.0    0.0    0.0    0.605</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
+ 0.06503441577854084</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; convert(Array, m) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×4 Array{Float64, 2}:
+  0.14   0.0    0.0    0.0
+ -1.388  0.0    0.0    0.0
+  0.0    0.065  0.0    0.0
+  0.0    0.0    0.065  0.0
+  0.0    0.0    0.0    0.065</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
        block(m, Irrep[SU₂](0)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">2×1 Array{Float64, 2}:
- -0.031
-  0.164</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(m, Irrep[SU₂](1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">1×1 Array{Float64, 2}:
- 0.605</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # Now a `TensorMap{SU₂Space, 2, 2}`
+  0.14
+ -1.388</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(m, Irrep[SU₂](1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">1×1 Array{Float64, 2}:
+ 0.065</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # Now a `TensorMap{SU₂Space, 2, 2}`
        t = randn(V1 ⊗ V1, V2 ⊗ V2&#39;)</code><code class="nohighlight hljs ansi" style="display:block;">5×5←4×4 TensorMap{Float64, Rep[SU₂], 2, 2, Vector{Float64}}:
  codomain: (Rep[SU₂](0 =&gt; 2, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 2, 1 =&gt; 1))
  domain: (Rep[SU₂](0 =&gt; 1, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 1, 1 =&gt; 1)&#39;)
  blocks:
  * Irrep[SU₂](0) =&gt; 5×2 reshape(view(::Vector{Float64}, 1:10), 5, 2) with eltype Float64:
- -0.214479  -1.05753
- -0.51407   -0.0786313
-  0.345194  -0.811865
- -0.635184  -0.126966
-  1.48526    1.14494
+ -0.854907  -0.338525
+ -1.24375    0.556709
+  0.465956  -1.06531
+ -0.500889  -0.877123
+  1.00895   -1.20155
 
  * Irrep[SU₂](1) =&gt; 5×3 reshape(view(::Vector{Float64}, 11:25), 5, 3) with eltype Float64:
-  1.54556      0.199385   0.00978823
-  0.224021     0.675023   1.41305
- -1.06073     -0.447867  -0.967158
-  0.00678248  -3.01052   -0.999368
- -0.894094     1.09992   -0.00351612
+  0.542037   -1.28262    0.306766
+ -0.24955     1.30832   -0.378155
+ -0.760746    0.191565   0.573476
+ -0.0686012   0.760899  -1.30346
+  0.689669    1.13576   -0.211434
 
  * Irrep[SU₂](2) =&gt; 1×1 reshape(view(::Vector{Float64}, 26:26), 1, 1) with eltype Float64:
- -1.1013630505366583</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (array = convert(Array, t)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×5×4×4 Array{Float64, 4}:
+ -1.0247703314190215</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (array = convert(Array, t)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×5×4×4 Array{Float64, 4}:
 [:, :, 1, 1] =
- -0.214   0.345  0.0     0.0    0.0
- -0.514  -0.635  0.0     0.0    0.0
-  0.0     0.0    0.0     0.0    0.857
-  0.0     0.0    0.0    -0.857  0.0
-  0.0     0.0    0.857   0.0    0.0
+ -0.854   0.465  0.0     0.0    0.0
+ -1.243  -0.5    0.0     0.0    0.0
+  0.0     0.0    0.0     0.0    0.582
+  0.0     0.0    0.0    -0.582  0.0
+  0.0     0.0    0.582   0.0    0.0
 
 [:, :, 2, 1] =
- 0.0    0.0    -1.06    0.0    0.0
- 0.0    0.0     0.006   0.0    0.0
- 1.545  0.224   0.0    -0.632  0.0
- 0.0    0.0     0.632   0.0    0.0
- 0.0    0.0     0.0     0.0    0.0
+ 0.0     0.0    -0.76   0.0    0.0
+ 0.0     0.0    -0.068  0.0    0.0
+ 0.542  -0.249   0.0    0.487  0.0
+ 0.0     0.0    -0.487  0.0    0.0
+ 0.0     0.0     0.0    0.0    0.0
 
 [:, :, 3, 1] =
- 0.0    0.0    0.0    -1.06    0.0
- 0.0    0.0    0.0     0.006   0.0
- 0.0    0.0    0.0     0.0    -0.632
- 1.545  0.224  0.0     0.0     0.0
- 0.0    0.0    0.632   0.0     0.0
+ 0.0     0.0     0.0    -0.76   0.0
+ 0.0     0.0     0.0    -0.068  0.0
+ 0.0     0.0     0.0     0.0    0.487
+ 0.542  -0.249   0.0     0.0    0.0
+ 0.0     0.0    -0.487   0.0    0.0
 
 [:, :, 4, 1] =
- 0.0    0.0    0.0  0.0    -1.06
- 0.0    0.0    0.0  0.0     0.006
- 0.0    0.0    0.0  0.0     0.0
- 0.0    0.0    0.0  0.0    -0.632
- 1.545  0.224  0.0  0.632   0.0
+ 0.0     0.0    0.0   0.0    -0.76
+ 0.0     0.0    0.0   0.0    -0.068
+ 0.0     0.0    0.0   0.0     0.0
+ 0.0     0.0    0.0   0.0     0.487
+ 0.542  -0.249  0.0  -0.487   0.0
 
 [:, :, 1, 2] =
- 0.0    0.0    0.0   0.0    -0.447
- 0.0    0.0    0.0   0.0    -3.01
- 0.0    0.0    0.0   0.0     0.0
- 0.0    0.0    0.0   0.0     0.777
- 0.199  0.675  0.0  -0.777   0.0
+  0.0    0.0    0.0   0.0    0.191
+  0.0    0.0    0.0   0.0    0.76
+  0.0    0.0    0.0   0.0    0.0
+  0.0    0.0    0.0   0.0    0.803
+ -1.282  1.308  0.0  -0.803  0.0
 
 [:, :, 2, 2] =
- -0.61   -0.468  0.0    -0.683  0.0
- -0.045  -0.073  0.0    -0.706  0.0
-  0.0     0.0    0.0     0.0    0.196
-  0.006   0.999  0.0    -0.748  0.0
-  0.0     0.0    0.199   0.0    0.0
+ -0.195  -0.615   0.0     0.405   0.0
+  0.321  -0.506   0.0    -0.921   0.0
+  0.0     0.0     0.0     0.0    -0.677
+  0.216  -0.267   0.0     0.058   0.0
+  0.0     0.0    -0.465   0.0     0.0
 
 [:, :, 3, 2] =
- 0.0    0.0    0.0   0.0    -0.683
- 0.0    0.0    0.0   0.0    -0.706
- 0.0    0.0    0.0   0.0     0.0
- 0.0    0.0    0.0   0.0    -0.552
- 0.006  0.999  0.0  -0.548   0.0
+ 0.0     0.0    0.0   0.0     0.405
+ 0.0     0.0    0.0   0.0    -0.921
+ 0.0     0.0    0.0   0.0     0.0
+ 0.0     0.0    0.0   0.0    -0.618
+ 0.216  -0.267  0.0  -0.406   0.0
 
 [:, :, 4, 2] =
  0.0  0.0  0.0  0.0   0.0
  0.0  0.0  0.0  0.0   0.0
  0.0  0.0  0.0  0.0   0.0
  0.0  0.0  0.0  0.0   0.0
- 0.0  0.0  0.0  0.0  -1.101
+ 0.0  0.0  0.0  0.0  -1.024
 
 [:, :, 1, 3] =
-  0.0     0.0    0.0    0.447   0.0
-  0.0     0.0    0.0    3.01    0.0
-  0.0     0.0    0.0    0.0    -0.777
- -0.199  -0.675  0.0    0.0     0.0
-  0.0     0.0    0.777  0.0     0.0
+ 0.0     0.0    0.0    -0.191   0.0
+ 0.0     0.0    0.0    -0.76    0.0
+ 0.0     0.0    0.0     0.0    -0.803
+ 1.282  -1.308  0.0     0.0     0.0
+ 0.0     0.0    0.803   0.0     0.0
 
 [:, :, 2, 3] =
-  0.0     0.0    0.683  0.0    0.0
-  0.0     0.0    0.706  0.0    0.0
- -0.006  -0.999  0.0    0.552  0.0
-  0.0     0.0    0.548  0.0    0.0
-  0.0     0.0    0.0    0.0    0.0
+  0.0    0.0    -0.405  0.0    0.0
+  0.0    0.0     0.921  0.0    0.0
+ -0.216  0.267   0.0    0.618  0.0
+  0.0    0.0     0.406  0.0    0.0
+  0.0    0.0     0.0    0.0    0.0
 
 [:, :, 3, 3] =
- -0.61   -0.468  0.0    0.0    0.0
- -0.045  -0.073  0.0    0.0    0.0
-  0.0     0.0    0.0    0.0    0.748
-  0.0     0.0    0.0    0.352  0.0
-  0.0     0.0    0.748  0.0    0.0
+ -0.195  -0.615   0.0    0.0     0.0
+  0.321  -0.506   0.0    0.0     0.0
+  0.0     0.0     0.0    0.0    -0.058
+  0.0     0.0     0.0    1.083   0.0
+  0.0     0.0    -0.058  0.0     0.0
 
 [:, :, 4, 3] =
- 0.0    0.0    0.0  0.0    -0.683
- 0.0    0.0    0.0  0.0    -0.706
- 0.0    0.0    0.0  0.0     0.0
- 0.0    0.0    0.0  0.0     0.548
- 0.006  0.999  0.0  0.552   0.0
+ 0.0     0.0    0.0  0.0     0.405
+ 0.0     0.0    0.0  0.0    -0.921
+ 0.0     0.0    0.0  0.0     0.0
+ 0.0     0.0    0.0  0.0     0.406
+ 0.216  -0.267  0.0  0.618   0.0
 
 [:, :, 1, 4] =
- 0.0    0.0    -0.447  0.0    0.0
- 0.0    0.0    -3.01   0.0    0.0
- 0.199  0.675   0.0    0.777  0.0
- 0.0    0.0    -0.777  0.0    0.0
- 0.0    0.0     0.0    0.0    0.0
+  0.0    0.0     0.191  0.0    0.0
+  0.0    0.0     0.76   0.0    0.0
+ -1.282  1.308   0.0    0.803  0.0
+  0.0    0.0    -0.803  0.0    0.0
+  0.0    0.0     0.0    0.0    0.0
 
 [:, :, 2, 4] =
  0.0  0.0   0.0    0.0  0.0
  0.0  0.0   0.0    0.0  0.0
- 0.0  0.0  -1.101  0.0  0.0
+ 0.0  0.0  -1.024  0.0  0.0
  0.0  0.0   0.0    0.0  0.0
  0.0  0.0   0.0    0.0  0.0
 
 [:, :, 3, 4] =
-  0.0     0.0     0.683   0.0    0.0
-  0.0     0.0     0.706   0.0    0.0
- -0.006  -0.999   0.0    -0.548  0.0
-  0.0     0.0    -0.552   0.0    0.0
-  0.0     0.0     0.0     0.0    0.0
+  0.0    0.0    -0.405   0.0    0.0
+  0.0    0.0     0.921   0.0    0.0
+ -0.216  0.267   0.0    -0.406  0.0
+  0.0    0.0    -0.618   0.0    0.0
+  0.0    0.0     0.0     0.0    0.0
 
 [:, :, 4, 4] =
- -0.61   -0.468  0.0     0.683  0.0
- -0.045  -0.073  0.0     0.706  0.0
-  0.0     0.0    0.0     0.0    0.199
- -0.006  -0.999  0.0    -0.748  0.0
-  0.0     0.0    0.196   0.0    0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d1 = dim(codomain(t))</code><code class="nohighlight hljs ansi" style="display:block;">25</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d2 = dim(domain(t))</code><code class="nohighlight hljs ansi" style="display:block;">16</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (matrix = reshape(array, d1, d2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×16 Array{Float64, 2}:
- -0.214   0.0     0.0     0.0     0.0    -0.61    0.0     0.0     0.0     0.0    -0.61    0.0     0.0     0.0     0.0    -0.61
- -0.514   0.0     0.0     0.0     0.0    -0.045   0.0     0.0     0.0     0.0    -0.045   0.0     0.0     0.0     0.0    -0.045
-  0.0     1.545   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.006   0.0     0.0     0.199   0.0    -0.006   0.0
-  0.0     0.0     1.545   0.0     0.0     0.006   0.0     0.0    -0.199   0.0     0.0     0.0     0.0     0.0     0.0    -0.006
-  0.0     0.0     0.0     1.545   0.199   0.0     0.006   0.0     0.0     0.0     0.0     0.006   0.0     0.0     0.0     0.0
-  0.345   0.0     0.0     0.0     0.0    -0.468   0.0     0.0     0.0     0.0    -0.468   0.0     0.0     0.0     0.0    -0.468
- -0.635   0.0     0.0     0.0     0.0    -0.073   0.0     0.0     0.0     0.0    -0.073   0.0     0.0     0.0     0.0    -0.073
-  0.0     0.224   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.999   0.0     0.0     0.675   0.0    -0.999   0.0
-  0.0     0.0     0.224   0.0     0.0     0.999   0.0     0.0    -0.675   0.0     0.0     0.0     0.0     0.0     0.0    -0.999
-  0.0     0.0     0.0     0.224   0.675   0.0     0.999   0.0     0.0     0.0     0.0     0.999   0.0     0.0     0.0     0.0
-  0.0    -1.06    0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.683   0.0     0.0    -0.447   0.0     0.683   0.0
-  0.0     0.006   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.706   0.0     0.0    -3.01    0.0     0.706   0.0
-  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0     0.0
-  0.0     0.632   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.548   0.0     0.0    -0.777   0.0    -0.552   0.0
-  0.857   0.0     0.632   0.0     0.0     0.199   0.0     0.0     0.777   0.0     0.748   0.0     0.0     0.0     0.0     0.196
-  0.0     0.0    -1.06    0.0     0.0    -0.683   0.0     0.0     0.447   0.0     0.0     0.0     0.0     0.0     0.0     0.683
-  0.0     0.0     0.006   0.0     0.0    -0.706   0.0     0.0     3.01    0.0     0.0     0.0     0.0     0.0     0.0     0.706
-  0.0    -0.632   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.552   0.0     0.0     0.777   0.0    -0.548   0.0
- -0.857   0.0     0.0     0.0     0.0    -0.748   0.0     0.0     0.0     0.0     0.352   0.0     0.0     0.0     0.0    -0.748
-  0.0     0.0     0.0     0.632  -0.777   0.0    -0.548   0.0     0.0     0.0     0.0     0.552   0.0     0.0     0.0     0.0
-  0.0     0.0     0.0    -1.06   -0.447   0.0    -0.683   0.0     0.0     0.0     0.0    -0.683   0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.006  -3.01    0.0    -0.706   0.0     0.0     0.0     0.0    -0.706   0.0     0.0     0.0     0.0
-  0.857   0.0    -0.632   0.0     0.0     0.196   0.0     0.0    -0.777   0.0     0.748   0.0     0.0     0.0     0.0     0.199
-  0.0     0.0     0.0    -0.632   0.777   0.0    -0.552   0.0     0.0     0.0     0.0     0.548   0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u = reshape(convert(Array, unitary(codomain(t), fuse(codomain(t)))), d1, d1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×25 Array{Float64, 2}:
+ -0.195  -0.615   0.0    -0.405   0.0
+  0.321  -0.506   0.0     0.921   0.0
+  0.0     0.0     0.0     0.0    -0.465
+ -0.216   0.267   0.0     0.058   0.0
+  0.0     0.0    -0.677   0.0     0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d1 = dim(codomain(t))</code><code class="nohighlight hljs ansi" style="display:block;">25</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; d2 = dim(domain(t))</code><code class="nohighlight hljs ansi" style="display:block;">16</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (matrix = reshape(array, d1, d2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×16 Array{Float64, 2}:
+ -0.854   0.0     0.0     0.0     0.0    -0.195   0.0     0.0     0.0     0.0    -0.195   0.0     0.0     0.0     0.0    -0.195
+ -1.243   0.0     0.0     0.0     0.0     0.321   0.0     0.0     0.0     0.0     0.321   0.0     0.0     0.0     0.0     0.321
+  0.0     0.542   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.216   0.0     0.0    -1.282   0.0    -0.216   0.0
+  0.0     0.0     0.542   0.0     0.0     0.216   0.0     0.0     1.282   0.0     0.0     0.0     0.0     0.0     0.0    -0.216
+  0.0     0.0     0.0     0.542  -1.282   0.0     0.216   0.0     0.0     0.0     0.0     0.216   0.0     0.0     0.0     0.0
+  0.465   0.0     0.0     0.0     0.0    -0.615   0.0     0.0     0.0     0.0    -0.615   0.0     0.0     0.0     0.0    -0.615
+ -0.5     0.0     0.0     0.0     0.0    -0.506   0.0     0.0     0.0     0.0    -0.506   0.0     0.0     0.0     0.0    -0.506
+  0.0    -0.249   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.267   0.0     0.0     1.308   0.0     0.267   0.0
+  0.0     0.0    -0.249   0.0     0.0    -0.267   0.0     0.0    -1.308   0.0     0.0     0.0     0.0     0.0     0.0     0.267
+  0.0     0.0     0.0    -0.249   1.308   0.0    -0.267   0.0     0.0     0.0     0.0    -0.267   0.0     0.0     0.0     0.0
+  0.0    -0.76    0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.405   0.0     0.0     0.191   0.0    -0.405   0.0
+  0.0    -0.068   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.921   0.0     0.0     0.76    0.0     0.921   0.0
+  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.024   0.0     0.0
+  0.0    -0.487   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.406   0.0     0.0    -0.803   0.0    -0.618   0.0
+  0.582   0.0    -0.487   0.0     0.0    -0.465   0.0     0.0     0.803   0.0    -0.058   0.0     0.0     0.0     0.0    -0.677
+  0.0     0.0    -0.76    0.0     0.0     0.405   0.0     0.0    -0.191   0.0     0.0     0.0     0.0     0.0     0.0    -0.405
+  0.0     0.0    -0.068   0.0     0.0    -0.921   0.0     0.0    -0.76    0.0     0.0     0.0     0.0     0.0     0.0     0.921
+  0.0     0.487   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.618   0.0     0.0     0.803   0.0    -0.406   0.0
+ -0.582   0.0     0.0     0.0     0.0     0.058   0.0     0.0     0.0     0.0     1.083   0.0     0.0     0.0     0.0     0.058
+  0.0     0.0     0.0    -0.487  -0.803   0.0    -0.406   0.0     0.0     0.0     0.0     0.618   0.0     0.0     0.0     0.0
+  0.0     0.0     0.0    -0.76    0.191   0.0     0.405   0.0     0.0     0.0     0.0     0.405   0.0     0.0     0.0     0.0
+  0.0     0.0     0.0    -0.068   0.76    0.0    -0.921   0.0     0.0     0.0     0.0    -0.921   0.0     0.0     0.0     0.0
+  0.582   0.0     0.487   0.0     0.0    -0.677   0.0     0.0    -0.803   0.0    -0.058   0.0     0.0     0.0     0.0    -0.465
+  0.0     0.0     0.0     0.487   0.803   0.0    -0.618   0.0     0.0     0.0     0.0     0.406   0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.024   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u = reshape(convert(Array, unitary(codomain(t), fuse(codomain(t)))), d1, d1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×25 Array{Float64, 2}:
  1.0  0.0  0.0  0.0   0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0     0.0     0.0     0.0    0.0  0.0    0.0    0.0    0.0
  0.0  1.0  0.0  0.0   0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0     0.0     0.0     0.0    0.0  0.0    0.0    0.0    0.0
  0.0  0.0  0.0  0.0   0.0    0.999  0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0     0.0     0.0     0.0    0.0  0.0    0.0    0.0    0.0
@@ -584,43 +584,43 @@ Data for block Irrep[SU₂](1) :
  0.0  0.0    0.0    0.0    0.0    0.0     0.0    0.0     0.0     0.0    0.0    0.999   0.0     0.0     0.0    0.0
  0.0  0.0    0.0    0.0    0.0    0.0     0.0    0.0    -0.707   0.0    0.0    0.0     0.707   0.0     0.0    0.0
  0.0  0.577  0.0    0.0    0.0    0.0     0.0    0.0     0.0    -0.707  0.0    0.0     0.0     0.408   0.0    0.0</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; u&#39; * u ≈ I ≈ v&#39; * v</code><code class="nohighlight hljs ansi" style="display:block;">true</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; (u&#39; * matrix * v) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">25×16 Array{Float64, 2}:
- -0.214  -1.057   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -0.0     0.0     0.0
- -0.514  -0.078   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0
-  0.345  -0.811   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0
- -0.635  -0.126   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -0.0     0.0     0.0
-  1.485   1.144   0.0     0.0     0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -0.0     0.0     0.0
-  0.0     0.0     1.545   0.0     0.0     0.199   0.0     0.0     0.009   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     1.545   0.0     0.0     0.199   0.0     0.0     0.009   0.0     0.0     0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.0     1.545   0.0     0.0     0.199   0.0     0.0     0.009   0.0     0.0     0.0    -0.0     0.0
-  0.0     0.0     0.224   0.0     0.0     0.675   0.0     0.0     1.413   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
-  0.0    -0.0     0.0     0.224   0.0     0.0     0.675   0.0     0.0     1.413   0.0     0.0     0.0    -0.0     0.0     0.0
-  0.0     0.0     0.0     0.0     0.224   0.0     0.0     0.675   0.0     0.0     1.413   0.0     0.0     0.0    -0.0     0.0
-  0.0     0.0    -1.06    0.0     0.0    -0.447   0.0     0.0    -0.967   0.0     0.0     0.0     0.0     0.0     0.0     0.0
-  0.0     0.0     0.0    -1.06    0.0     0.0    -0.447   0.0     0.0    -0.967   0.0     0.0     0.0    -0.0     0.0     0.0
-  0.0     0.0     0.0     0.0    -1.06    0.0     0.0    -0.447   0.0     0.0    -0.967   0.0     0.0     0.0     0.0     0.0
-  0.0     0.0     0.006   0.0     0.0    -3.01    0.0     0.0    -0.999   0.0     0.0     0.0     0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.006   0.0     0.0    -3.01    0.0     0.0    -0.999   0.0     0.0     0.0     0.0     0.0     0.0
-  0.0     0.0     0.0     0.0     0.006   0.0     0.0    -3.01    0.0     0.0    -0.999   0.0     0.0     0.0     0.0     0.0
-  0.0     0.0    -0.894   0.0     0.0     1.099   0.0     0.0    -0.003   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
-  0.0     0.0     0.0    -0.894   0.0     0.0     1.099   0.0     0.0    -0.003   0.0     0.0     0.0    -0.0     0.0     0.0
-  0.0     0.0     0.0     0.0    -0.894   0.0     0.0     1.099   0.0     0.0    -0.003   0.0     0.0     0.0    -0.0     0.0
-  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0     0.0     0.0     0.0
-  0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0     0.0     0.0
- -0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0     0.0
-  0.0     0.0     0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101   0.0
-  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.101</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
+ -0.854  -0.338   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -0.0     0.0     0.0
+ -1.243   0.556   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0
+  0.465  -1.065   0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0
+ -0.5    -0.877   0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -0.0     0.0     0.0
+  1.008  -1.201   0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -0.0     0.0     0.0
+  0.0     0.0     0.542   0.0     0.0    -1.282   0.0     0.0     0.306   0.0     0.0     0.0     0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.542   0.0     0.0    -1.282   0.0     0.0     0.306   0.0     0.0     0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0     0.542   0.0     0.0    -1.282   0.0     0.0     0.306   0.0     0.0     0.0     0.0     0.0
+  0.0     0.0    -0.249   0.0     0.0     1.308   0.0     0.0    -0.378   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
+  0.0     0.0     0.0    -0.249   0.0     0.0     1.308   0.0     0.0    -0.378   0.0     0.0     0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0    -0.249   0.0     0.0     1.308   0.0     0.0    -0.378   0.0     0.0     0.0    -0.0     0.0
+  0.0     0.0    -0.76    0.0     0.0     0.191   0.0     0.0     0.573   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
+  0.0     0.0     0.0    -0.76    0.0     0.0     0.191   0.0     0.0     0.573   0.0     0.0     0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0    -0.76    0.0     0.0     0.191   0.0     0.0     0.573   0.0     0.0     0.0    -0.0     0.0
+  0.0     0.0    -0.068   0.0     0.0     0.76    0.0     0.0    -1.303   0.0     0.0     0.0    -0.0     0.0     0.0     0.0
+  0.0     0.0     0.0    -0.068   0.0     0.0     0.76    0.0     0.0    -1.303   0.0     0.0     0.0    -0.0     0.0     0.0
+  0.0     0.0     0.0     0.0    -0.068   0.0     0.0     0.76    0.0     0.0    -1.303   0.0     0.0     0.0    -0.0     0.0
+  0.0     0.0     0.689   0.0     0.0     1.135   0.0     0.0    -0.211   0.0     0.0     0.0     0.0     0.0     0.0     0.0
+ -0.0    -0.0     0.0     0.689   0.0     0.0     1.135   0.0     0.0    -0.211   0.0     0.0     0.0    -0.0     0.0     0.0
+  0.0     0.0     0.0     0.0     0.689   0.0     0.0     1.135   0.0     0.0    -0.211   0.0     0.0     0.0     0.0     0.0
+  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.024   0.0     0.0     0.0     0.0
+  0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -1.024   0.0     0.0     0.0
+ -0.0    -0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.024   0.0     0.0
+  0.0     0.0     0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0    -0.0     0.0     0.0     0.0    -1.024   0.0
+  0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    -1.024</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; # compare with:
        block(t, SU2Irrep(0)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×2 Array{Float64, 2}:
- -0.214  -1.057
- -0.514  -0.078
-  0.345  -0.811
- -0.635  -0.126
-  1.485   1.144</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, SU2Irrep(1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×3 Array{Float64, 2}:
-  1.545   0.199   0.009
-  0.224   0.675   1.413
- -1.06   -0.447  -0.967
-  0.006  -3.01   -0.999
- -0.894   1.099  -0.003</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, SU2Irrep(2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">1×1 Array{Float64, 2}:
- -1.101</code></pre><p>Note that the basis transforms <code>u</code> and <code>v</code> are no longer permutation matrices, but are still unitary. Furthermore, note that they render the tensor block diagonal, but that now every element of the diagonal blocks labeled by <code>c</code> comes itself in a tensor product with an identity matrix of size <code>dim(c)</code>, i.e. <code>dim(SU2Irrep(1)) = 3</code> and <code>dim(SU2Irrep(2)) = 5</code>.</p><h2 id="ss_tensor_properties"><a class="docs-heading-anchor" href="#ss_tensor_properties">Tensor properties</a><a id="ss_tensor_properties-1"></a><a class="docs-heading-anchor-permalink" href="#ss_tensor_properties" title="Permalink"></a></h2><p>Given a <code>t::AbstractTensorMap{T, S, N₁, N₂}</code>, there are various methods to query its properties. The most important are clearly <code>codomain(t)</code> and <code>domain(t)</code>. For <code>t::AbstractTensor{S, N}</code>, i.e. <code>t::AbstractTensorMap{T, S, N, 0}</code>, we can use <code>space(t)</code> as synonym for <code>codomain(t)</code>. However, for a general <code>AbstractTensorMap</code> this has no meaning. However, we can query <code>space(t, i)</code>, the space associated with the <code>i</code>th index. For <code>i ∈ 1:N₁</code>, this corresponds to <code>codomain(t, i) = codomain(t)[i]</code>. For <code>j = i-N₁ ∈ (1:N₂)</code>, this corresponds to <code>dual(domain(t, j)) = dual(domain(t)[j])</code>.</p><p>The total number of indices, i.e. <code>N₁ + N₂</code>, is given by <code>numind(t)</code>, with <code>N₁ == numout(t)</code> and <code>N₂ == numin(t)</code>, the number of outgoing and incoming indices. There are also the unexported methods <code>TensorKit.codomainind(t)</code> and <code>TensorKit.domainind(t)</code> which return the tuples <code>(1, 2, …, N₁)</code> and <code>(N₁+1, …, N₁+N₂)</code>, and are useful for internal purposes. The type parameter <code>S &lt;: ElementarySpace</code> can be obtained as <code>spacetype(t)</code>; the corresponding sector can directly obtained as <code>sectortype(t)</code> and is <code>Trivial</code> when <code>S != GradedSpace</code>. The underlying field scalars of <code>S</code> can also directly be obtained as <code>field(t)</code>. This is different from <code>eltype(t)</code>, which returns the type of <code>Number</code> in the tensor data, i.e. the type parameter <code>T</code> in the (subtype of) <code>DenseVector{T}</code> in which the matrix blocks are stored. Note that during construction, a (one-time) warning is printed if <code>!(T ⊂ field(S))</code>. The specific <code>DenseVector{T}</code> subtype in which the tensor data is stored is obtained as <code>storagetype(t)</code>. Each of the methods <code>numind</code>, <code>numout</code>, <code>numin</code>, <code>TensorKit.codomainind</code>, <code>TensorKit.domainind</code>, <code>spacetype</code>, <code>sectortype</code>, <code>field</code>, <code>eltype</code> and <code>storagetype</code> work in the type domain as well, i.e. they are encoded in <code>typeof(t)</code>.</p><p>Finally, there are methods to probe the data, which we already encountered. <code>blocksectors(t)</code> returns an iterator over the different coupled sectors that can be obtained from fusing the uncoupled sectors available in the domain, but they must also be obtained from fusing the uncoupled sectors available in the codomain (i.e. it is the intersection of both <code>blocksectors(codomain(t))</code> and <code>blocksectors(domain(t))</code>). For a specific sector <code>c ∈ blocksectors(t)</code>, <code>block(t, c)</code> returns the corresponding data. Both are obtained together with <code>blocks(t)</code>, which returns an iterator over the pairs <code>c =&gt; block(t, c)</code>. Furthermore, there is <code>fusiontrees(t)</code> which returns an iterator over splitting-fusion tree pairs <code>(f₁, f₂)</code>, for which the corresponding data is given by <code>t[f₁, f₂]</code> (i.e. using <code>Base.getindex</code>).</p><p>Let&#39;s again illustrate these methods with an example, continuing with the tensor <code>t</code> from the previous example</p><pre><code class="language-julia-repl hljs" style="display:block;">julia&gt; typeof(t)</code><code class="nohighlight hljs ansi" style="display:block;">TensorMap{Float64, GradedSpace{SU2Irrep, TensorKit.SortedVectorDict{SU2Irrep, Int64}}, 2, 2, Vector{Float64}}</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; codomain(t)</code><code class="nohighlight hljs ansi" style="display:block;">(Rep[SU₂](0 =&gt; 2, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 2, 1 =&gt; 1))</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; domain(t)</code><code class="nohighlight hljs ansi" style="display:block;">(Rep[SU₂](0 =&gt; 1, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 1, 1 =&gt; 1)&#39;)</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; space(t,1)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 5:
+ -0.854  -0.338
+ -1.243   0.556
+  0.465  -1.065
+ -0.5    -0.877
+  1.008  -1.201</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, SU2Irrep(1)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">5×3 Array{Float64, 2}:
+  0.542  -1.282   0.306
+ -0.249   1.308  -0.378
+ -0.76    0.191   0.573
+ -0.068   0.76   -1.303
+  0.689   1.135  -0.211</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, SU2Irrep(2)) |&gt; disp</code><code class="nohighlight hljs ansi" style="display:block;">1×1 Array{Float64, 2}:
+ -1.024</code></pre><p>Note that the basis transforms <code>u</code> and <code>v</code> are no longer permutation matrices, but are still unitary. Furthermore, note that they render the tensor block diagonal, but that now every element of the diagonal blocks labeled by <code>c</code> comes itself in a tensor product with an identity matrix of size <code>dim(c)</code>, i.e. <code>dim(SU2Irrep(1)) = 3</code> and <code>dim(SU2Irrep(2)) = 5</code>.</p><h2 id="ss_tensor_properties"><a class="docs-heading-anchor" href="#ss_tensor_properties">Tensor properties</a><a id="ss_tensor_properties-1"></a><a class="docs-heading-anchor-permalink" href="#ss_tensor_properties" title="Permalink"></a></h2><p>Given a <code>t::AbstractTensorMap{T, S, N₁, N₂}</code>, there are various methods to query its properties. The most important are clearly <code>codomain(t)</code> and <code>domain(t)</code>. For <code>t::AbstractTensor{S, N}</code>, i.e. <code>t::AbstractTensorMap{T, S, N, 0}</code>, we can use <code>space(t)</code> as synonym for <code>codomain(t)</code>. However, for a general <code>AbstractTensorMap</code> this has no meaning. However, we can query <code>space(t, i)</code>, the space associated with the <code>i</code>th index. For <code>i ∈ 1:N₁</code>, this corresponds to <code>codomain(t, i) = codomain(t)[i]</code>. For <code>j = i-N₁ ∈ (1:N₂)</code>, this corresponds to <code>dual(domain(t, j)) = dual(domain(t)[j])</code>.</p><p>The total number of indices, i.e. <code>N₁ + N₂</code>, is given by <code>numind(t)</code>, with <code>N₁ == numout(t)</code> and <code>N₂ == numin(t)</code>, the number of outgoing and incoming indices. There are also the unexported methods <code>TensorKit.codomainind(t)</code> and <code>TensorKit.domainind(t)</code> which return the tuples <code>(1, 2, …, N₁)</code> and <code>(N₁+1, …, N₁+N₂)</code>, and are useful for internal purposes. The type parameter <code>S &lt;: ElementarySpace</code> can be obtained as <code>spacetype(t)</code>; the corresponding sector can directly obtained as <code>sectortype(t)</code> and is <code>Trivial</code> when <code>S != GradedSpace</code>. The underlying field scalars of <code>S</code> can also directly be obtained as <code>field(t)</code>. This is different from <code>eltype(t)</code>, which returns the type of <code>Number</code> in the tensor data, i.e. the type parameter <code>T</code> in the (subtype of) <code>DenseVector{T}</code> in which the matrix blocks are stored. Note that during construction, a (one-time) warning is printed if <code>!(T ⊂ field(S))</code>. The specific <code>DenseVector{T}</code> subtype in which the tensor data is stored is obtained as <code>storagetype(t)</code>. Each of the methods <code>numind</code>, <code>numout</code>, <code>numin</code>, <code>TensorKit.codomainind</code>, <code>TensorKit.domainind</code>, <code>spacetype</code>, <code>sectortype</code>, <code>field</code>, <code>eltype</code> and <code>storagetype</code> work in the type domain as well, i.e. they are encoded in <code>typeof(t)</code>.</p><p>Finally, there are methods to probe the data, which we already encountered. <code>blocksectors(t)</code> returns an iterator over the different coupled sectors that can be obtained from fusing the uncoupled sectors available in the domain, but they must also be obtained from fusing the uncoupled sectors available in the codomain (i.e. it is the intersection of both <code>blocksectors(codomain(t))</code> and <code>blocksectors(domain(t))</code>). For a specific sector <code>c ∈ blocksectors(t)</code>, <code>block(t, c)</code> returns the corresponding data. Both are obtained together with <code>blocks(t)</code>, which returns an iterator over the pairs <code>c =&gt; block(t, c)</code>. Furthermore, there is <code>fusiontrees(t)</code> which returns an iterator over splitting-fusion tree pairs <code>(f₁, f₂)</code>, for which the corresponding data is given by <code>t[f₁, f₂]</code> (i.e. using <code>Base.getindex</code>).</p><p>Let&#39;s again illustrate these methods with an example, continuing with the tensor <code>t</code> from the previous example</p><pre><code class="language-julia-repl hljs" style="display:block;">julia&gt; typeof(t)</code><code class="nohighlight hljs ansi" style="display:block;">TensorMap{Float64, GradedSpace{SU2Irrep, TensorKit.SortedVectorDict{SU2Irrep, Int64}}, 2, 2, Vector{Float64}}</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; codomain(t)</code><code class="nohighlight hljs ansi" style="display:block;">(Rep[SU₂](0 =&gt; 2, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 2, 1 =&gt; 1))</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; domain(t)</code><code class="nohighlight hljs ansi" style="display:block;">(Rep[SU₂](0 =&gt; 1, 1 =&gt; 1) ⊗ Rep[SU₂](0 =&gt; 1, 1 =&gt; 1)&#39;)</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; space(t,1)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 5:
  0 =&gt; 2
  1 =&gt; 1</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; space(t,2)</code><code class="nohighlight hljs ansi" style="display:block;">Rep[SU₂](…) of dim 5:
  0 =&gt; 2
@@ -633,26 +633,26 @@ Data for block Irrep[SU₂](1) :
  Irrep[SU₂](1)
  Irrep[SU₂](2)</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; blocks(t)</code><code class="nohighlight hljs ansi" style="display:block;">blocks(::TensorMap{Float64, Rep[SU₂], 2, 2, Vector{Float64}}):
  * Irrep[SU₂](0) =&gt; 5×2 reshape(view(::Vector{Float64}, 1:10), 5, 2) with eltype Float64:
- -0.214479  -1.05753
- -0.51407   -0.0786313
-  0.345194  -0.811865
- -0.635184  -0.126966
-  1.48526    1.14494
+ -0.854907  -0.338525
+ -1.24375    0.556709
+  0.465956  -1.06531
+ -0.500889  -0.877123
+  1.00895   -1.20155
 
  * Irrep[SU₂](1) =&gt; 5×3 reshape(view(::Vector{Float64}, 11:25), 5, 3) with eltype Float64:
-  1.54556      0.199385   0.00978823
-  0.224021     0.675023   1.41305
- -1.06073     -0.447867  -0.967158
-  0.00678248  -3.01052   -0.999368
- -0.894094     1.09992   -0.00351612
+  0.542037   -1.28262    0.306766
+ -0.24955     1.30832   -0.378155
+ -0.760746    0.191565   0.573476
+ -0.0686012   0.760899  -1.30346
+  0.689669    1.13576   -0.211434
 
  * Irrep[SU₂](2) =&gt; 1×1 reshape(view(::Vector{Float64}, 26:26), 1, 1) with eltype Float64:
- -1.1013630505366583</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, first(blocksectors(t)))</code><code class="nohighlight hljs ansi" style="display:block;">5×2 reshape(view(::Vector{Float64}, 1:10), 5, 2) with eltype Float64:
- -0.214479  -1.05753
- -0.51407   -0.0786313
-  0.345194  -0.811865
- -0.635184  -0.126966
-  1.48526    1.14494</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; fusiontrees(t)</code><code class="nohighlight hljs ansi" style="display:block;">14-element Dictionaries.Indices{Tuple{FusionTree{SU2Irrep, 2, 0, 1}, FusionTree{SU2Irrep, 2, 0, 1}}}:
+ -1.0247703314190215</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; block(t, first(blocksectors(t)))</code><code class="nohighlight hljs ansi" style="display:block;">5×2 reshape(view(::Vector{Float64}, 1:10), 5, 2) with eltype Float64:
+ -0.854907  -0.338525
+ -1.24375    0.556709
+  0.465956  -1.06531
+ -0.500889  -0.877123
+  1.00895   -1.20155</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; fusiontrees(t)</code><code class="nohighlight hljs ansi" style="display:block;">14-element Dictionaries.Indices{Tuple{FusionTree{SU2Irrep, 2, 0, 1}, FusionTree{SU2Irrep, 2, 0, 1}}}:
  (FusionTree{Irrep[SU₂]}((0, 0), 0, (false, false), ()), FusionTree{Irrep[SU₂]}…
  (FusionTree{Irrep[SU₂]}((1, 1), 0, (false, false), ()), FusionTree{Irrep[SU₂]}…
  (FusionTree{Irrep[SU₂]}((0, 0), 0, (false, false), ()), FusionTree{Irrep[SU₂]}…
@@ -668,5 +668,5 @@ Data for block Irrep[SU₂](1) :
  (FusionTree{Irrep[SU₂]}((1, 1), 1, (false, false), ()), FusionTree{Irrep[SU₂]}…
  (FusionTree{Irrep[SU₂]}((1, 1), 2, (false, false), ()), FusionTree{Irrep[SU₂]}…</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; f1, f2 = first(fusiontrees(t))</code><code class="nohighlight hljs ansi" style="display:block;">(FusionTree{Irrep[SU₂]}((0, 0), 0, (false, false), ()), FusionTree{Irrep[SU₂]}((0, 0), 0, (false, true), ()))</code><br/><code class="language-julia-repl hljs" style="display:block;">julia&gt; t[f1,f2]</code><code class="nohighlight hljs ansi" style="display:block;">2×2×1×1 StridedViews.StridedView{Float64, 4, Memory{Float64}, typeof(identity)}:
 [:, :, 1, 1] =
- -0.214479   0.345194
- -0.51407   -0.635184</code></pre><h2 id="ss_tensor_readwrite"><a class="docs-heading-anchor" href="#ss_tensor_readwrite">Reading and writing tensors: <code>Dict</code> conversion</a><a id="ss_tensor_readwrite-1"></a><a class="docs-heading-anchor-permalink" href="#ss_tensor_readwrite" title="Permalink"></a></h2><p>There are no custom or dedicated methods for reading, writing or storing <code>TensorMap</code>s, however, there is the possibility to convert a <code>t::AbstractTensorMap</code> into a <code>Dict</code>, simply as <code>convert(Dict, t)</code>. The backward conversion <code>convert(TensorMap, dict)</code> will return a tensor that is equal to <code>t</code>, i.e. <code>t == convert(TensorMap, convert(Dict, t))</code>.</p><p>This conversion relies on that the string represenation of objects such as <code>VectorSpace</code>, <code>FusionTree</code> or <code>Sector</code> should be such that it represents valid code to recreate the object. Hence, we store information about the domain and codomain of the tensor, and the sector associated with each data block, as a <code>String</code> obtained with <code>repr</code>. This provides the flexibility to still change the internal structure of such objects, without this breaking the ability to load older data files. The resulting dictionary can then be stored using any of the provided Julia packages such as <a href="https://github.com/JuliaIO/JLD.jl">JLD.jl</a>, <a href="https://github.com/JuliaIO/JLD2.jl">JLD2.jl</a>, <a href="https://github.com/JuliaIO/BSON.jl">BSON.jl</a>, <a href="https://github.com/JuliaIO/JSON.jl">JSON.jl</a>, ...</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../fusiontrees/">« Fusion trees</a><a class="docs-footer-nextpage" href="../linearalgebra/">Basic linear algebra »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Thursday 11 June 2026 12:48">Thursday 11 June 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+ -0.854907   0.465956
+ -1.24375   -0.500889</code></pre><h2 id="ss_tensor_readwrite"><a class="docs-heading-anchor" href="#ss_tensor_readwrite">Reading and writing tensors: <code>Dict</code> conversion</a><a id="ss_tensor_readwrite-1"></a><a class="docs-heading-anchor-permalink" href="#ss_tensor_readwrite" title="Permalink"></a></h2><p>There are no custom or dedicated methods for reading, writing or storing <code>TensorMap</code>s, however, there is the possibility to convert a <code>t::AbstractTensorMap</code> into a <code>Dict</code>, simply as <code>convert(Dict, t)</code>. The backward conversion <code>convert(TensorMap, dict)</code> will return a tensor that is equal to <code>t</code>, i.e. <code>t == convert(TensorMap, convert(Dict, t))</code>.</p><p>This conversion relies on that the string represenation of objects such as <code>VectorSpace</code>, <code>FusionTree</code> or <code>Sector</code> should be such that it represents valid code to recreate the object. Hence, we store information about the domain and codomain of the tensor, and the sector associated with each data block, as a <code>String</code> obtained with <code>repr</code>. This provides the flexibility to still change the internal structure of such objects, without this breaking the ability to load older data files. The resulting dictionary can then be stored using any of the provided Julia packages such as <a href="https://github.com/JuliaIO/JLD.jl">JLD.jl</a>, <a href="https://github.com/JuliaIO/JLD2.jl">JLD2.jl</a>, <a href="https://github.com/JuliaIO/BSON.jl">BSON.jl</a>, <a href="https://github.com/JuliaIO/JSON.jl">JSON.jl</a>, ...</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../fusiontrees/">« Fusion trees</a><a class="docs-footer-nextpage" href="../linearalgebra/">Basic linear algebra »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Friday 12 June 2026 07:44">Friday 12 June 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
